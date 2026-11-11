@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
+
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_BASE_URL || 'https://admin.scandicschools.com';
 
 interface DocumentDownloadButtonProps {
   documentId: number;
@@ -12,41 +14,19 @@ interface DocumentDownloadButtonProps {
 }
 
 export function DocumentDownloadButton({
-  downloadUrl,
-  fileName,
+  documentId,
   buttonText
 }: DocumentDownloadButtonProps) {
-  const [isDownloading, setIsDownloading] = useState(false);
-
-  const handleDownload = async () => {
-    setIsDownloading(true);
-    try {
-      // Use the direct download URL from the API
-      const link = document.createElement('a');
-      link.href = downloadUrl;
-      link.download = fileName;
-      link.target = '_blank';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    } catch (error) {
-      console.error('Error downloading document:', error);
-    } finally {
-      setIsDownloading(false);
-    }
-  };
+  // The /media/ path is not served in production (404), but this endpoint is,
+  // and it already sends Content-Disposition with the original filename.
+  const href = `${API_BASE}/api/documents/${documentId}/download/`;
 
   return (
-    <Button 
-      size="sm" 
-      variant="outline" 
-      className="text-xs"
-      onClick={handleDownload}
-      disabled={isDownloading}
-    >
-      <Download className="h-3 w-3 mr-1" />
-      {isDownloading ? '...' : buttonText}
+    <Button size="sm" variant="outline" className="text-xs" asChild>
+      <a href={href} target="_blank" rel="noopener noreferrer">
+        <Download className="h-3 w-3 mr-1" />
+        {buttonText}
+      </a>
     </Button>
   );
 }
-
