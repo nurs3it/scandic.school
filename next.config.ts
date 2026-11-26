@@ -82,9 +82,9 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'wtmodkrmegsrpwoqutpo.supabase.co',
+        hostname: 'files.scandicschool.edu.kz',
         port: '',
-        pathname: '/storage/**',
+        pathname: '/**',
       },
     ],
   },
