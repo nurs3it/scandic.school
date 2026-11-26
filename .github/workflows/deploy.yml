@@ -1,0 +1,24 @@
+# Vercel's GitHub integration stopped deploying pushes (its GitHub API quota is
+# exhausted: "rate_limited"), so main is deployed from here with the CLI.
+# Vercel builds remotely with the project's own env vars.
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_cJxM2llucQAuAeEOiNxjx4v7
+      VERCEL_PROJECT_ID: prj_aQCWGEVofKiUEvat0KUBqm46QAb7
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: npx --yes vercel@56 deploy --prod --yes --token "$VERCEL_TOKEN"
